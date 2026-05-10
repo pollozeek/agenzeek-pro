@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-orbitron: var(--font-orbitron-var);
+  --font-chakra: var(--font-chakra-var);
+  --color-gold: #f5c518;
+  --color-electric: #00c8ff;
+  --color-void: #04060e;
+}
+
+:root {
+  --gold: #f5c518;
+  --electric: #00c8ff;
+  --void: #04060e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #04060e;
+  color: #ffffff;
+  font-family: var(--font-chakra-var), "Chakra Petch", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #04060e;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f5c518, #00c8ff);
+  border-radius: 2px;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-gold {
+  background: rgba(245, 197, 24, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 197, 24, 0.2);
+}
+
+.glass-electric {
+  background: rgba(0, 200, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 200, 255, 0.2);
+}
+
+/* Glow */
+.glow-gold {
+  box-shadow: 0 0 30px rgba(245, 197, 24, 0.3), 0 0 80px rgba(245, 197, 24, 0.1);
+}
+.glow-electric {
+  box-shadow: 0 0 30px rgba(0, 200, 255, 0.3), 0 0 80px rgba(0, 200, 255, 0.1);
+}
+.text-glow-gold {
+  text-shadow: 0 0 30px rgba(245, 197, 24, 0.7), 0 0 60px rgba(245, 197, 24, 0.3);
+}
+.text-glow-electric {
+  text-shadow: 0 0 30px rgba(0, 200, 255, 0.7), 0 0 60px rgba(0, 200, 255, 0.3);
+}
+
+/* Gradient text */
+.gradient-text-gold {
+  background: linear-gradient(135deg, #f5c518 0%, #ffe566 50%, #f5c518 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-electric {
+  background: linear-gradient(135deg, #00c8ff 0%, #0099ff 50%, #00c8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-mixed {
+  background: linear-gradient(135deg, #f5c518 0%, #00c8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Grid pattern */
+.bg-grid {
+  background-image: linear-gradient(rgba(245, 197, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 197, 24, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Marquee animation */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-left 35s linear infinite;
+  will-change: transform;
+}
+
+/* Scan line animation */
+@keyframes scan-line {
+  0% {
+    top: -2px;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* Spotlight animation (aceternity) */
+@keyframes spotlight {
+  0% { opacity: 0; transform: translate(-72%, -62%) scale(0.5); }
+  100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
+}
+.animate-spotlight {
+  animation: spotlight 2s ease 0.75s 1 forwards;
+}
+
+/* Pulse ring */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Card transform origin */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card-inner {
+  transform: translateZ(20px);
+}
+
+/* Section fade-in */
+.section-fade {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Orbitron override for headings */
+.font-orbitron {
+  font-family: var(--font-orbitron-var), "Orbitron", sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-chakra {
+  font-family: var(--font-chakra-var), "Chakra Petch", sans-serif;
+}
